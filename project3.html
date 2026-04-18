@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form validation</title>
+    <style>
+        body{
+            text-align: center;
+            font-family : verdana, sans-serif;
+            line-height: 2;
+            padding: 20px;
+        }
+        
+    </style>
+</head>
+<body>
+    <h1>Form validation</h1>
+    <form method="post" id="form">
+        <label for="fname">First Name:</label>
+        <input type="text" placeholder="first name" id="fname" name="fname"><br>
+        <label for="lname">Last Name:</label>
+        <input type="text" placeholder="last name" id="lname" name="lname"><br>
+        <label for="email">Email:</label>
+        <input type="text" placeholder="email" id="email" name="email"><br>
+        <label for="phno">Phone Number:</label>
+        <input type="number" placeholder="phone number" id="phno" name="phno"><br>
+        <label for="pwd">Password:</label>
+        <input type="password" placeholder="password" id="pwd" name="pwd"><br>
+        <label for="cpwd">Confirm Password:</label>
+        <input type="password" placeholder="confirm password" id="cpwd" name="cpwd"><br>
+        <label for="gender">Gender:</label>
+        <input type="radio" id="male" name="gender" value="male">
+        <label for="male">Male</label>
+        <input type="radio" id="female" name="gender" value="female">
+        <label for="female">Female</label>
+        <input type="radio" id="other" name="gender" value="other">
+        <label for="other">Other</label><br>
+        <button id="btn">Submit</button>
+    </form>
+    <script>
+    let btn = document.getElementById("btn");
+    btn.addEventListener('click',()=>{
+        let fname = document.getElementById("fname").value;
+        let lname = document.getElementById("lname").value;
+        let email = document.getElementById("email").value;
+        let phno = document.getElementById("phno").value;
+        let pwd = document.getElementById("pwd").value;
+        let cpwd = document.getElementById("cpwd").value;
+        let isvalid = email.includes('@') && email.includes('.');
+        if(fname === "" || fname.length>10){
+            alert("First name must be filled");
+        }
+        else if(lname === "" || lname.length>10){
+            alert("Last name must be filled");
+        }
+
+        else if(!isvalid){
+            alert("Write the email in correct format");
+        }
+
+        else if(phno.length!==10){
+            alert("Write the correct phone number");
+        }
+
+        else if(pwd!==cpwd){
+            alert("Password not matched");
+        }
+
+        else{
+            alert("Form submitted successfully");
+        }
+    })
+    
+</script>
+</body>
+
+</html>
